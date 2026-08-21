@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeFlow 2.0 - Correção IA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela de Login -->
+        <section id="login-screen">
+            <h1>GradeFlow</h1>
+            <input type="email" id="email" placeholder="Seu e-mail">
+            <input type="password" id="password" placeholder="Senha">
+            <button onclick="fazerLogin()">Entrar</button>
+        </section>
+
+        <!-- Tela Principal -->
+        <section id="main-screen" style="display:none;">
+            <header>
+                <h2>Painel do Professor</h2>
+                <button onclick="abrirModal('modal-ajuda')">Como Usar</button>
+            </header>
+            
+            <div class="camera-area">
+                <video id="video" autoplay playsinline></video>
+                <button onclick="capturarFoto()">📸 Escanear Prova</button>
+            </div>
+
+            <div id="resultado-area"></div>
+
+            <button onclick="abrirModal('modal-feedback')">Deixe sua opinião</button>
+            <a href="mailto:?subject=Conheça o GradeFlow&body=Olá! Conheça o novo app de correção: [Link]" class="btn-share">Indicar para uma amiga</a>
+        </section>
+    </div>
+
+    <!-- Modais -->
+    <div id="modal-ajuda" class="modal" style="display:none;">
+        <p>1. Faça Login.<br>2. Tire a foto da prova bem iluminada.<br>3. Veja a nota na planilha.</p>
+        <button onclick="fecharModal('modal-ajuda')">Fechar</button>
+    </div>
+
+    <div id="modal-feedback" class="modal" style="display:none;">
+        <form action="https://formspree.io/f/SEU_ID" method="POST">
+            <input type="text" name="nome" placeholder="Seu nome" required>
+            <textarea name="mensagem" placeholder="Sua opinião"></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+        <button onclick="fecharModal('modal-feedback')">Fechar</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
